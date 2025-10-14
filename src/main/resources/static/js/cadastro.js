@@ -1,25 +1,27 @@
 document.addEventListener("DOMContentLoaded", () => {
   const form = document.getElementById("cadastroForm");
   const messageDiv = document.getElementById("message");
+
+  if (!form || !messageDiv) return;
+
   const submitBtn = form.querySelector(".login-button");
 
-  const API_URL = "https://armazenar-production.up.railway.app/cadastroUser";
+  // 🔗 Sempre usar a URL pública do Railway
+  const API_URL = "https://armazenar-production.up.railway.app/cadastro";
 
-
+  // 👁️ Alternar visibilidade das senhas
   const toggles = document.querySelectorAll(".password-toggle");
   toggles.forEach(toggle => {
     toggle.addEventListener("click", () => {
       const input = toggle.previousElementSibling;
-      if (input.type === "password") {
-        input.type = "text";
-        toggle.innerHTML = '<i class="fas fa-eye-slash"></i>';
-      } else {
-        input.type = "password";
-        toggle.innerHTML = '<i class="fas fa-eye"></i>';
-      }
+      input.type = input.type === "password" ? "text" : "password";
+      toggle.innerHTML = input.type === "password"
+        ? '<i class="fas fa-eye"></i>'
+        : '<i class="fas fa-eye-slash"></i>';
     });
   });
 
+  // 🧾 Envio do formulário
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
 
@@ -51,19 +53,26 @@ document.addEventListener("DOMContentLoaded", () => {
     try {
       const response = await fetch(API_URL, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
         body: JSON.stringify(payload)
+        credentials: "include"
       });
+
+      console.log("Status da resposta:", response.status);
+      const data = await response.json();
+      console.log("Resposta do backend:", data);
 
       if (response.ok) {
         showMessage("Cadastro realizado com sucesso!", "success");
         form.reset();
       } else {
-        const data = await response.json();
         showMessage(data?.message || "Erro ao cadastrar usuário.", "error");
       }
     } catch (err) {
-      console.error(err);
+      console.error("Erro na requisição fetch:", err);
       showMessage("Erro ao conectar com o servidor.", "error");
     } finally {
       submitBtn.classList.remove("loading");
@@ -74,5 +83,6 @@ document.addEventListener("DOMContentLoaded", () => {
   function showMessage(msg, type) {
     messageDiv.textContent = msg;
     messageDiv.className = `message ${type}`;
+    setTimeout(() => messageDiv.classList.add("hidden"), 4000);
   }
 });

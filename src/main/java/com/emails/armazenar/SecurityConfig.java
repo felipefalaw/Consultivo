@@ -2,8 +2,8 @@ package com.emails.armazenar;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
-import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
@@ -19,7 +19,7 @@ import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 import java.util.Arrays;
-import java.util.List;
+import java.util.Collections;
 
 @Configuration
 @EnableWebSecurity
@@ -31,54 +31,56 @@ public class SecurityConfig {
                 .cors(cors -> cors.configurationSource(corsConfigurationSource()))
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
-                        // Permite acesso público
-                        .requestMatchers("/api/auth/**").permitAll()
-                        .requestMatchers("/cadastro").permitAll()
-                        .requestMatchers("/cadastroUser").permitAll()
-                        .requestMatchers("/login").permitAll()
-                        .requestMatchers("/index").permitAll()
-                        .requestMatchers("/").permitAll()
-                        .requestMatchers("/css/**", "/js/**", "/assets/**", "/images/**").permitAll()
-
-                        // API protegida
-                        .requestMatchers("/api/**").authenticated()
-                        .requestMatchers("/emails/**").authenticated()
-
+                        // Liberar endpoints públicos
+                        .requestMatchers(HttpMethod.GET, "/cadastro/**").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/cadastro/**").permitAll()
+                        .requestMatchers(
+                                "/api/auth/**",
+                                "/api/emails/**",
+                                "/api/remetente/**",
+                                "/emails/**",
+                                "/login",
+                                "/index",
+                                "/cadastroUser",
+                                "/js/**",
+                                "/css/**",
+                                "/assets/**",
+                                "/cadastro",
+                                "/"
+                        ).permitAll()
+                        // Tudo o resto bloqueado (ou configure conforme necessidade)
                         .anyRequest().authenticated()
                 )
-                .sessionManagement(session -> session
-                        .sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED) // Mudei para manter sessão
-                );
+                .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
 
         return http.build();
     }
 
+    // Configuração CORS universal — garante acesso de qualquer dispositivo
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
 
-        configuration.setAllowedOrigins(Arrays.asList(
-                "https://armazenar-production.up.railway.app",
-                "http://localhost:3000",
-                "http://localhost:8080"
-        ));
+        // Substitua pelo domínio do seu frontend
+        configuration.setAllowedOrigins(Arrays.asList("https://armazenar-production.up.railway.app"));
 
         configuration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS"));
-        configuration.setAllowedHeaders(Arrays.asList("Authorization", "Content-Type", "Accept", "X-Requested-With"));
+        configuration.setAllowedHeaders(Arrays.asList("*"));
         configuration.setExposedHeaders(Arrays.asList("Authorization", "Content-Type"));
-        configuration.setAllowCredentials(true); // IMPORTANTE: true para sessões
-        configuration.setMaxAge(3600L);
+        configuration.setAllowCredentials(true); // Permite cookies
 
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/**", configuration);
         return source;
     }
 
+
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
 
+    // Usuário em memória (opcional, para testes)
     @Bean
     public UserDetailsService userDetailsService() {
         UserDetails user = User.builder()
@@ -86,12 +88,11 @@ public class SecurityConfig {
                 .password(passwordEncoder().encode("senha"))
                 .roles("USER")
                 .build();
-
         return new InMemoryUserDetailsManager(user);
     }
 
     @Bean
-    public AuthenticationManager authenticationManager(AuthenticationConfiguration authenticationConfiguration) throws Exception {
-        return authenticationConfiguration.getAuthenticationManager();
+    public AuthenticationManager authenticationManager(HttpSecurity http) throws Exception {
+        return http.getSharedObject(AuthenticationManager.class);
     }
 }
