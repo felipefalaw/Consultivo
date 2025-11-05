@@ -2,12 +2,11 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Sistema de Emails - FA Advogados</title>
     <link rel="stylesheet" href="/css/styles.css">
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-p5VYvI1LjqfMz0H0y8ax+zIimM1g5g8JYb0i57a5q8kAdqj3xS+GxG6vVG3iXU5P5H4EwxlYb5iZx0O9lH0Tg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
 <body>
 <header class="hero-header">
@@ -33,13 +32,13 @@
             <button id="cadastroTab" class="nav-btn active" data-tab="cadastro">
                 <div class="btn-content">
                     <i class="fas fa-plus-circle"></i>
-                    <span>Novo Email</span>
+                    <span class="nav-text">Novo Email</span>
                 </div>
             </button>
             <button id="listarTab" class="nav-btn" data-tab="listar">
                 <div class="btn-content">
                     <i class="fas fa-inbox"></i>
-                    <span>Inbox</span>
+                    <span class="nav-text">Inbox</span>
                 </div>
             </button>
         </nav>
@@ -54,16 +53,16 @@
                     <div class="header-icon"> <i class="fas fa-envelope"></i></div>
                     <div class="header-text">
                         <h2>Cadastrar Novo Email</h2>
-                        <p>Registre um novo email no sistema com informações detalhadas</p>
+                        <p>Registre um novo email no sistema</p>
                     </div>
                 </div>
 
-                <!-- Sistema de Pastas/Status - Estilo Gmail -->
+                <!-- Sistema de Pastas simplificado para mobile -->
                 <div class="email-folders-system">
                     <div class="folders-header">
                         <div class="folders-title">
                             <i class="fas fa-folder"></i>
-                            <h3>Organizar por Status</h3>
+                            <h3>Organizar Emails</h3>
                         </div>
                         <button class="folders-toggle" id="foldersToggle">
                             <i class="fas fa-chevron-down"></i>
@@ -72,11 +71,10 @@
 
                     <div class="folders-container" id="foldersContainer">
                         <div class="folder-category">
-                            <h4>Status do Email</h4>
                             <div class="folder-list">
                                 <button class="folder-item active" data-status="todos">
                                     <i class="fas fa-inbox"></i>
-                                    <span>Todos os Emails</span>
+                                    <span>Todos</span>
                                     <span class="folder-count" id="countTodos">0</span>
                                 </button>
 
@@ -98,19 +96,8 @@
                                     <span class="folder-count" id="countRespondido">0</span>
                                 </button>
 
-                                <button class="folder-item" data-status="arquivado">
-                                    <i class="fas fa-archive"></i>
-                                    <span>Arquivados</span>
-                                    <span class="folder-count" id="countArquivado">0</span>
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="folder-category">
-                            <h4>Filtros Rápidos</h4>
-                            <div class="folder-list">
                                 <button class="folder-item" data-filter="unread">
-                                    <i class="fas fa-circle"></i>
+                                    <i class="fas fa-envelope"></i>
                                     <span>Não Lidos</span>
                                     <span class="folder-count" id="countUnread">0</span>
                                 </button>
@@ -135,28 +122,185 @@
                     <div class="form-section">
                         <div class="form-group full-width">
                             <label for="assunto"><i class="fas fa-tag"></i> Assunto</label>
-                            <input type="text" id="assunto" name="assunto" required placeholder="Digite o assunto do email">
+                            <input type="text" id="assunto" name="assunto" required placeholder="Assunto do email">
                         </div>
                     </div>
 
+                    <!-- SISTEMA DE MÚLTIPLOS DESTINATÁRIOS -->
                     <div class="form-section">
                         <div class="form-group">
-                            <label for="destinatario"><i class="fas fa-user-check"></i> Destinatário</label>
-                            <input type="email" id="destinatario" name="destinatario" placeholder="destinatario@exemplo.com">
+                            <label for="destinatario">
+                                <i class="fas fa-user-check"></i> Destinatário
+                                <span id="recipientCounter" class="recipient-counter hidden">0</span>
+                            </label>
+
+                            <!-- Sistema de Múltiplos Destinatários -->
+                            <div class="multiple-recipients-container">
+                                <!-- Tags dos destinatários -->
+                                <div class="recipients-tags" id="recipientsTags"></div>
+
+                                <!-- Input para adicionar destinatários -->
+                                <div class="recipient-input-container">
+                                    <input type="email" id="destinatario" class="recipient-input"
+                                           placeholder="Digite o email e pressione Enter ou vírgula..."
+                                           autocomplete="off">
+                                    <button type="button" class="add-recipient-btn" id="addRecipientBtn" disabled>
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                </div>
+
+                                <!-- Ações -->
+                                <div class="file-actions" style="margin-top: 8px;">
+                                    <button type="button" class="secondary-btn" id="clearRecipientsBtn" style="display: none;">
+                                        <i class="fas fa-trash"></i>
+                                        <span>Limpar Todos</span>
+                                    </button>
+                                </div>
+
+                                <div class="recipients-hint">
+                                    <i class="fas fa-info-circle"></i>
+                                    <span>Digite o email e pressione Enter, vírgula ou clique no botão + para adicionar</span>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
+                    <!-- EDITOR DE TEXTO RICO - FORMULÁRIO PRINCIPAL -->
                     <div class="form-section">
                         <div class="form-group">
-                            <label for="corpo"><i class="fas fa-align-left"></i> Corpo do Email</label>
-                            <textarea id="corpo" name="corpo" rows="6" required placeholder="Digite o conteúdo do email..."></textarea>
+                            <label for="corpoEditor"><i class="fas fa-align-left"></i> Mensagem</label>
+                            <div class="rich-text-editor">
+                                <div class="editor-toolbar">
+                                    <div class="format-group">
+                                        <button type="button" class="format-btn" id="boldBtn" title="Negrito" onclick="emailManager.applyFormat('bold', null, 'main')">
+                                            <i class="fas fa-bold"></i>
+                                        </button>
+                                        <button type="button" class="format-btn" id="italicBtn" title="Itálico" onclick="emailManager.applyFormat('italic', null, 'main')">
+                                            <i class="fas fa-italic"></i>
+                                        </button>
+                                        <button type="button" class="format-btn" id="underlineBtn" title="Sublinhado" onclick="emailManager.applyFormat('underline', null, 'main')">
+                                            <i class="fas fa-underline"></i>
+                                        </button>
+                                    </div>
+                                    <div class="format-group">
+                                        <div class="color-picker-container">
+                                            <button type="button" class="color-picker-btn" id="colorBtn" title="Cor do texto" onclick="emailManager.toggleColorPalette('main')">
+                                                <div class="color-preview" style="background: #2d3748"></div>
+                                            </button>
+                                            <div class="color-palette" id="colorPalette"></div>
+                                        </div>
+                                    </div>
+                                    <div class="format-group">
+                                        <button type="button" class="format-btn" title="Limpar formatação" onclick="emailManager.clearFormatting('main')">
+                                            <i class="fas fa-eraser"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="editor-content" id="corpoEditor" contenteditable="true"></div>
+                            </div>
+                            <input type="hidden" id="corpo" name="corpo">
+                        </div>
+                    </div>
+
+                    <!-- CAMPO DE ANEXO COM MÚLTIPLOS ARQUIVOS -->
+                    <div class="form-section">
+                        <div class="form-group">
+                            <label for="anexo"><i class="fas fa-paperclip"></i> Anexos
+                                <span id="fileCounter" class="file-counter hidden">0</span>
+                            </label>
+                            <div class="file-input-container multiple">
+                                <input type="file" id="anexo" name="anexo" class="file-input"
+                                       accept=".pdf,.doc,.docx,.txt,.jpg,.jpeg,.png,.gif" multiple>
+                                <label for="anexo" class="file-input-label">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                    <span class="file-text">Selecionar arquivos...</span>
+                                    <small class="file-hint">Clique para selecionar múltiplos arquivos</small>
+                                </label>
+                            </div>
+
+                            <!-- Container para múltiplos arquivos -->
+                            <div id="multipleFilesContainer" class="multiple-files-container">
+                                <div id="multipleFilesList" class="multiple-files-list"></div>
+                                <div class="file-actions">
+                                    <button type="button" class="secondary-btn" onclick="emailManager.clearAllFiles('main')">
+                                        <i class="fas fa-trash"></i>
+                                        <span>Remover Todos</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <small class="file-hint">Formatos: PDF, DOC, DOCX, TXT, JPG, PNG, GIF (Máx: 10MB por arquivo, 20MB total)</small>
+                        </div>
+                    </div>
+
+                    <!-- SEÇÃO DE ASSINATURA ELETRÔNICA EM IMAGEM -->
+                    <div class="form-section assinatura-section">
+                        <div class="assinatura-header">
+                            <i class="fas fa-signature"></i>
+                            <span>Assinatura Eletrônica</span>
+                            <button type="button" class="assinatura-toggle" id="assinaturaToggle">
+                                <i class="fas fa-chevron-down"></i>
+                                <span>Mostrar</span>
+                            </button>
+                        </div>
+
+                        <div class="assinatura-content" id="assinaturaContent">
+                            <!-- Área de Upload -->
+                            <div class="assinatura-upload-area" id="assinaturaUploadArea">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <div class="assinatura-upload-text">
+                                    <strong>Clique para fazer upload da sua assinatura</strong>
+                                </div>
+                                <div class="assinatura-upload-hint">
+                                    Formatos: PNG, JPG, GIF (Recomendado: PNG transparente)
+                                </div>
+                                <input type="file" id="assinaturaUpload" accept=".png,.jpg,.jpeg,.gif" style="display: none;">
+                            </div>
+
+                            <!-- Preview da Assinatura -->
+                            <div class="assinatura-preview hidden" id="assinaturaPreview">
+                                <div class="assinatura-preview-container">
+                                    <img id="assinaturaPreviewImg" src="/placeholder.svg" alt="Preview da Assinatura">
+                                </div>
+                            </div>
+
+                            <!-- Configurações -->
+                            <div class="assinatura-config">
+                                <h4>Configurações da Assinatura</h4>
+                                <div class="config-options">
+                                    <div class="config-option">
+                                        <input type="checkbox" id="autoAssinatura">
+                                        <label for="autoAssinatura">Adicionar assinatura automaticamente em todos os emails</label>
+                                    </div>
+                                    <div class="config-option">
+                                        <input type="checkbox" id="assinaturaRespostas">
+                                        <label for="assinaturaRespostas">Incluir assinatura também nas respostas</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Ações -->
+                            <div class="assinatura-actions">
+                                <button type="button" class="assinatura-btn primary" id="aplicarAssinatura" disabled>
+                                    <i class="fas fa-check"></i>
+                                    <span>Aplicar Assinatura</span>
+                                </button>
+                                <button type="button" class="assinatura-btn" id="removerAssinatura" disabled>
+                                    <i class="fas fa-times"></i>
+                                    <span>Remover Assinatura</span>
+                                </button>
+                                <button type="button" class="assinatura-btn" id="salvarAssinatura" disabled>
+                                    <i class="fas fa-save"></i>
+                                    <span>Salvar Assinatura</span>
+                                </button>
+                            </div>
                         </div>
                     </div>
 
                     <div class="form-actions">
                         <button type="submit" class="cta-button">
-                            <span class="btn-text">Cadastrar Email</span>
-                            <i class="fas fa-arrow-right"></i>
+                            <span class="btn-text">Enviar Email</span>
+                            <i class="fas fa-paper-plane"></i>
                         </button>
                     </div>
                 </form>
@@ -170,22 +314,22 @@
                 <div class="card-header">
                     <div class="header-icon"><i class="fas fa-inbox"></i></div>
                     <div class="header-text">
-                        <h2>Inbox de Emails</h2>
-                        <p>Visualize e gerencie todos os emails do sistema</p>
+                        <h2>Caixa de Entrada</h2>
+                        <p>Seus emails recebidos</p>
                     </div>
                     <button id="refreshBtn" class="refresh-btn">
                         <i class="fas fa-sync-alt"></i>
-                        <span>Atualizar</span>
+                        <span class="btn-text">Atualizar</span>
                     </button>
                 </div>
 
-                <!-- Barra de pesquisa -->
+                <!-- Barra de pesquisa mobile ATUALIZADA -->
                 <div class="search-container">
                     <form id="searchForm" class="search-box">
-                        <input type="text" id="emailSearch" placeholder="Pesquisar emails por assunto, remetente ou destinatário..." autocomplete="off">
+                        <input type="text" id="emailSearch" placeholder="Pesquisar emails..." autocomplete="off">
+                        <!-- Botão de limpar será adicionado via JavaScript -->
                         <button type="submit"><i class="fas fa-search"></i></button>
                     </form>
-                    <ul id="searchHistory" class="search-history"></ul>
                 </div>
 
                 <div id="emailsList" class="emails-container">
@@ -199,14 +343,14 @@
     </main>
 </div>
 
-<!-- Modal para responder emails -->
+<!-- Modal mobile otimizado -->
 <div id="replyModal" class="modal hidden">
     <div class="modal-content">
         <div class="modal-header">
             <div class="header-icon"><i class="fas fa-reply"></i></div>
             <div class="header-text">
-                <h3>Responder Email</h3>
-                <p>Compose sua resposta</p>
+                <h3>Responder</h3>
+                <p>Escreva sua resposta</p>
             </div>
             <button id="closeReplyModal" class="close-btn">
                 <i class="fas fa-times"></i>
@@ -221,10 +365,104 @@
                 </div>
             </div>
 
+            <!-- EDITOR DE TEXTO RICO - MODAL DE RESPOSTA -->
             <div class="form-section">
                 <div class="form-group">
-                    <label for="replyCorpo"><i class="fas fa-align-left"></i> Sua Resposta</label>
-                    <textarea id="replyCorpo" name="corpo" rows="8" required placeholder="Digite sua resposta..."></textarea>
+                    <label for="replyCorpoEditor"><i class="fas fa-align-left"></i> Resposta</label>
+                    <div class="rich-text-editor">
+                        <div class="editor-toolbar">
+                            <div class="format-group">
+                                <button type="button" class="format-btn" id="replyBoldBtn" title="Negrito" onclick="emailManager.applyFormat('bold', null, 'reply')">
+                                    <i class="fas fa-bold"></i>
+                                </button>
+                                <button type="button" class="format-btn" id="replyItalicBtn" title="Itálico" onclick="emailManager.applyFormat('italic', null, 'reply')">
+                                    <i class="fas fa-italic"></i>
+                                </button>
+                                <button type="button" class="format-btn" id="replyUnderlineBtn" title="Sublinhado" onclick="emailManager.applyFormat('underline', null, 'reply')">
+                                    <i class="fas fa-underline"></i>
+                                </button>
+                            </div>
+                            <div class="format-group">
+                                <div class="color-picker-container">
+                                    <button type="button" class="color-picker-btn" id="replyColorBtn" title="Cor do texto" onclick="emailManager.toggleColorPalette('reply')">
+                                        <div class="color-preview" style="background: #2d3748"></div>
+                                    </button>
+                                    <div class="color-palette" id="replyColorPalette"></div>
+                                </div>
+                            </div>
+                            <div class="format-group">
+                                <button type="button" class="format-btn" title="Limpar formatação" onclick="emailManager.clearFormatting('reply')">
+                                    <i class="fas fa-eraser"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="editor-content" id="replyCorpoEditor" contenteditable="true"></div>
+                    </div>
+                    <input type="hidden" id="replyCorpo" name="corpo">
+                </div>
+            </div>
+
+            <!-- CAMPO DE ANEXO NO MODAL DE RESPOSTA COM MÚLTIPLOS ARQUIVOS -->
+            <div class="form-section">
+                <div class="form-group">
+                    <label for="replyAnexo"><i class="fas fa-paperclip"></i> Anexos
+                        <span id="replyFileCounter" class="file-counter hidden">0</span>
+                    </label>
+                    <div class="file-input-container multiple">
+                        <input type="file" id="replyAnexo" name="anexo" class="file-input"
+                               accept=".pdf,.doc,.docx,.txt,.jpg,.jpeg,.png,.gif" multiple>
+                        <label for="replyAnexo" class="file-input-label">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <span class="file-text">Selecionar arquivos...</span>
+                            <small class="file-hint">Clique para selecionar múltiplos arquivos</small>
+                        </label>
+                    </div>
+
+                    <!-- Container para múltiplos arquivos no modal -->
+                    <div id="replyMultipleFilesContainer" class="multiple-files-container">
+                        <div id="replyMultipleFilesList" class="multiple-files-list"></div>
+                        <div class="file-actions">
+                            <button type="button" class="secondary-btn" onclick="emailManager.clearAllFiles('reply')">
+                                <i class="fas fa-trash"></i>
+                                <span>Remover Todos</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <small class="file-hint">Formatos: PDF, DOC, DOCX, TXT, JPG, PNG, GIF (Máx: 10MB por arquivo, 20MB total)</small>
+                </div>
+            </div>
+
+            <!-- SEÇÃO DE ASSINATURA NO MODAL DE RESPOSTA -->
+            <div class="form-section assinatura-section">
+                <div class="assinatura-header">
+                    <i class="fas fa-signature"></i>
+                    <span>Assinatura Eletrônica</span>
+                    <button type="button" class="assinatura-toggle" id="replyAssinaturaToggle">
+                        <i class="fas fa-chevron-down"></i>
+                        <span>Mostrar</span>
+                    </button>
+                </div>
+
+                <div class="assinatura-content" id="replyAssinaturaContent">
+                    <!-- Preview da Assinatura no Modal -->
+                    <div class="assinatura-preview hidden" id="replyAssinaturaPreview">
+                        <div class="assinatura-preview-container">
+                            <img id="replyAssinaturaPreviewImg" src="/placeholder.svg" alt="Preview da Assinatura">
+                        </div>
+                    </div>
+
+                    <!-- Ações no Modal -->
+                    <div class="assinatura-actions">
+                        <button type="button" class="assinatura-btn primary" id="replyAplicarAssinatura" disabled>
+                            <i class="fas fa-check"></i>
+                            <span>Aplicar Assinatura</span>
+                        </button>
+                        <button type="button" class="assinatura-btn" id="replyRemoverAssinatura" disabled>
+                            <i class="fas fa-times"></i>
+                            <span>Remover Assinatura</span>
+                        </button>
+                    </div>
                 </div>
             </div>
 
@@ -233,12 +471,11 @@
                     <span>Cancelar</span>
                 </button>
                 <button type="submit" class="cta-button">
-                    <span class="btn-text">Enviar Resposta</span>
+                    <span class="btn-text">Enviar</span>
                     <i class="fas fa-paper-plane"></i>
                 </button>
             </div>
         </form>
-
         <div id="replyMessage" class="message hidden"></div>
     </div>
 </div>

@@ -1,6 +1,7 @@
 package com.emails.armazenar.controller;
 
 import com.emails.armazenar.dto.CadastroDto;
+import com.emails.armazenar.dto.DadosParaAtualizar;
 import com.emails.armazenar.model.Cadastro;
 import com.emails.armazenar.service.CadastroService;
 import jakarta.validation.Valid;
@@ -29,4 +30,9 @@ public class CadastroController {
     public ResponseEntity<List<CadastroDto>> listar() {
         return service.listarTodos();
     }
+
+//    @PutMapping("/senha")
+//    public ResponseEntity<?> atualizarSenha(@RequestBody @Valid DadosParaAtualizar dto){
+//        return service.atualizarSenha(dto);
+//    }
 }

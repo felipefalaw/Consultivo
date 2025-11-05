@@ -9,9 +9,16 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-@CrossOrigin(origins = "*")
-@RequestMapping("/emails")
+@CrossOrigin(
+        origins = {
+                "https://armazenar-production.up.railway.app", // domínio hospedado
+                "http://localhost:8080",                       // quando rodar local
+                "http://127.0.0.1:8080"                        // fallback
+        },
+        allowCredentials = "true"
+)
 @RestController
+@RequestMapping("/emails")
 public class EmailsController {
 
     private final EmailsService service;
@@ -21,7 +28,7 @@ public class EmailsController {
     }
 
     @PostMapping
-    public ResponseEntity<Emails> cadastro(@RequestBody @Valid EmailsDto dto){
+    public ResponseEntity<Emails> cadastro(@RequestBody @Valid EmailsDto dto) {
         return service.cadastrar(dto);
     }
 
@@ -34,6 +41,4 @@ public class EmailsController {
     public ResponseEntity<List<EmailsDto>> novosEmails(@RequestParam String destinatario) {
         return service.buscarNovosEmails(destinatario);
     }
-
-
 }

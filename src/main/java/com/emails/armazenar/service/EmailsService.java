@@ -11,7 +11,9 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class EmailsService {
@@ -24,22 +26,27 @@ public class EmailsService {
 
     public ResponseEntity<Emails> cadastrar(@Valid EmailsDto dto) {
         Emails emails = dto.toEntity();
-        emails.setDataRecebida(LocalDateTime.now());
 
-        if (dto.destinatarioId() != null) {
-            Cadastro destinatario = cadastroRepository.findById(dto.destinatarioId())
-                    .orElseThrow(() -> new RuntimeException("Destinatário não encontrado"));
-            emails.setUsuario(destinatario);
-            emails.setDestinatario(destinatario.getEmail());
-        } else if (dto.destinatario() != null && !dto.destinatario().isEmpty()) {
-            Cadastro destinatario = cadastroRepository.findByLogin(dto.destinatario())
-                    .orElseThrow(() -> new RuntimeException("Destinatário não encontrado pelo email"));
-            emails.setUsuario(destinatario);
-            emails.setDestinatario(destinatario.getEmail());
+        // Ajuste para horário de Brasília
+        emails.setDataRecebida(LocalDateTime.now(ZoneId.of("America/Sao_Paulo")));
+
+        if (dto.destinatario() != null && !dto.destinatario().isEmpty()) {
+            emails.setDestinatario(dto.destinatario());
+
+            // Tenta encontrar por EMAIL
+            Optional<Cadastro> destinatario = cadastroRepository.findByEmail(dto.destinatario());
+
+            // Se não encontrou por email, tenta por LOGIN
+            if (destinatario.isEmpty()) {
+                destinatario = cadastroRepository.findByLogin(dto.destinatario());
+            }
+
+            // Se encontrou, associa o usuário
+            emails.setUsuario(destinatario.orElse(null));
+
         } else {
             throw new RuntimeException("Destinatário não informado");
         }
-
 
         Emails salvo = repository.save(emails);
         return ResponseEntity.ok(salvo);

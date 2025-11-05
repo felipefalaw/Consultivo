@@ -1,5 +1,6 @@
 package com.emails.armazenar.model;
 
+import com.emails.armazenar.dto.DadosParaAtualizar;
 import jakarta.persistence.*;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -104,4 +105,11 @@ public class Cadastro implements UserDetails {
     public String getUsername() {
         return login;
     }
+
+//    public void atualizarinformacoes(DadosParaAtualizar dto){
+//        if(dto.senha() != null && !dto.senha().isBlank()) {
+//            this.senha = dto.senha();
+//        }
+//
+//    }
 }

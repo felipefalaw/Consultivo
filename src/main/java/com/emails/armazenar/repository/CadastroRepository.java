@@ -8,6 +8,8 @@ import java.util.Optional;
 
 @Repository
 public interface CadastroRepository extends JpaRepository<Cadastro, Long> {
-    Optional<Cadastro> findByLogin(String email);
+    Optional<Cadastro> findByLogin(String login);
 
+    // ADICIONE ESTE MÉTODO:
+    Optional<Cadastro> findByEmail(String email);
 }

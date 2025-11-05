@@ -1,3 +1,14 @@
+// =============================
+// 🔧 Configuração do Backend
+// Detecta automaticamente se está em localhost ou produção
+// =============================
+const BACKEND_URL = window.location.hostname.includes("localhost")
+  ? "http://localhost:8080"
+  : "https://armazenar-production.up.railway.app";
+
+// =============================
+// 🚀 Script de Login
+// =============================
 document.addEventListener("DOMContentLoaded", () => {
   const loginForm = document.getElementById("loginForm");
   const passwordToggle = document.getElementById("passwordToggle");
@@ -5,7 +16,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const loginButton = loginForm.querySelector(".login-button");
   const messageContainer = document.getElementById("loginMessage");
 
-  // Toggle de visibilidade da senha
+  // =============================
+  // 👁️ Toggle de visibilidade da senha
+  // =============================
   passwordToggle.addEventListener("click", () => {
     const type = passwordInput.getAttribute("type") === "password" ? "text" : "password";
     passwordInput.setAttribute("type", type);
@@ -15,7 +28,9 @@ document.addEventListener("DOMContentLoaded", () => {
     icon.classList.toggle("fa-eye-slash");
   });
 
-  // Submissão do formulário
+  // =============================
+  // 🔐 Submissão do formulário
+  // =============================
   loginForm.addEventListener("submit", async (e) => {
     e.preventDefault();
 
@@ -38,7 +53,6 @@ document.addEventListener("DOMContentLoaded", () => {
         body: JSON.stringify({ login, senha }),
       });
 
-
       if (response.ok) {
         const data = await response.json();
         showMessage("Login realizado com sucesso! Redirecionando...", "success");
@@ -47,10 +61,11 @@ document.addEventListener("DOMContentLoaded", () => {
         localStorage.setItem("loginUsuario", data.login);
         localStorage.setItem("nomeUsuario", data.nome);
 
+        // Redireciona para a página principal após 1.5s
         setTimeout(() => { window.location.href = "/index"; }, 1500);
       } else {
         const errorMessage = await response.text();
-        showMessage(errorMessage, "error");
+        showMessage(errorMessage || "Credenciais inválidas.", "error");
       }
     } catch (error) {
       console.error("Login error:", error);
@@ -60,14 +75,18 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // Efeitos de foco nos inputs
+  // =============================
+  // ✨ Efeitos visuais nos inputs
+  // =============================
   const inputs = loginForm.querySelectorAll("input");
   inputs.forEach(input => {
     input.addEventListener("focus", () => input.parentElement.classList.add("focused"));
     input.addEventListener("blur", () => input.parentElement.classList.remove("focused"));
   });
 
-  // Remember me
+  // =============================
+  // 💾 Lembrar email (remember me)
+  // =============================
   const rememberCheckbox = document.getElementById("remember");
   const emailInput = document.getElementById("email");
   const rememberedEmail = localStorage.getItem("rememberedEmail");
@@ -91,7 +110,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // Funções auxiliares
+  // =============================
+  // ⚙️ Funções auxiliares
+  // =============================
   function setLoadingState(loading) {
     loginButton.disabled = loading;
     loginButton.classList.toggle("loading", loading);

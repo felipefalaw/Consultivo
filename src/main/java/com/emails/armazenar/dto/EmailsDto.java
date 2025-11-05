@@ -1,7 +1,6 @@
 package com.emails.armazenar.dto;
 
 import com.emails.armazenar.model.Emails;
-
 import java.time.LocalDateTime;
 
 public record EmailsDto(
@@ -11,6 +10,8 @@ public record EmailsDto(
         String destinatario,
         Long destinatarioId,
         String corpo,
+        String anexoNome,
+        byte[] anexoConteudo,
         LocalDateTime dataRecebida,
         String status) {
 
@@ -22,11 +23,13 @@ public record EmailsDto(
                 emails.getDestinatario(),
                 emails.getUsuario() != null ? emails.getUsuario().getId() : null,
                 emails.getCorpo(),
+                emails.getAnexoNome(),
+                emails.getAnexoConteudo(),
                 emails.getDataRecebida(),
-                emails.getStatus()
-        );
+                emails.getStatus());
     }
 
+    // 🆕 Adicionar este método
     public Emails toEntity() {
         Emails emails = new Emails();
         emails.setId(this.id);
@@ -34,6 +37,8 @@ public record EmailsDto(
         emails.setRemetente(this.remetente);
         emails.setDestinatario(this.destinatario);
         emails.setCorpo(this.corpo);
+        emails.setAnexoNome(this.anexoNome);
+        emails.setAnexoConteudo(this.anexoConteudo);
         emails.setDataRecebida(this.dataRecebida);
         emails.setStatus(this.status);
         return emails;

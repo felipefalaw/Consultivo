@@ -10,7 +10,6 @@ import org.springframework.web.bind.annotation.*;
 import java.time.LocalDateTime;
 import java.util.List;
 
-@CrossOrigin(origins = "*")
 @RestController
 @RequestMapping("/api/auth")
 public class LoginController {
@@ -21,7 +20,6 @@ public class LoginController {
         this.loginService = loginService;
     }
 
-    // ----------------- Login -----------------
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody @Valid Cadastro dto) {
         Cadastro usuario = loginService.authenticate(dto.getLogin(), dto.getSenha());
@@ -32,7 +30,6 @@ public class LoginController {
         }
     }
 
-    // ----------------- Buscar emails do usuário logado -----------------
     @GetMapping("/emails/usuario")
     public ResponseEntity<List<Emails>> getEmailsUsuario(@RequestParam String login) {
         Cadastro usuario = loginService.findByLogin(login);
@@ -52,19 +49,14 @@ public class LoginController {
 
         email.setRemetente(remetente.getLogin());
         email.setUsuario(destinatario);
-
         email.setDataRecebida(LocalDateTime.now());
 
         Emails salvo = loginService.salvarEmail(email);
         return ResponseEntity.ok(salvo);
     }
 
-    // ----------------- Atualizar status de um email -----------------
     @PutMapping("/emails/{id}/status")
-    public ResponseEntity<?> atualizarStatus(
-            @PathVariable Long id,
-            @RequestBody java.util.Map<String, String> body) {
-
+    public ResponseEntity<?> atualizarStatus(@PathVariable Long id, @RequestBody java.util.Map<String, String> body) {
         String novoStatus = body.get("status");
         if (novoStatus == null || novoStatus.isEmpty()) {
             return ResponseEntity.badRequest().body("Status não informado");
@@ -81,6 +73,4 @@ public class LoginController {
                     .body("Erro ao atualizar status: " + e.getMessage());
         }
     }
-
-
 }
