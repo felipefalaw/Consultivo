@@ -1068,7 +1068,7 @@ body {
   min-width: 0;
 }
 
-/* ===== ESTILOS PARA ASSINATURA EM IMAGEM ===== */
+/* ===== ESTILOS PARA ASSINATURA EM IMAGEM - MAIOR E CENTRALIZADA ===== */
 .assinatura-section {
   margin-bottom: var(--space-xl);
   border: 2px dashed rgba(128, 24, 32, 0.3);
@@ -1163,25 +1163,35 @@ body {
   margin-bottom: var(--space-lg);
   text-align: center;
   box-shadow: var(--shadow-sm);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
 }
 
 .assinatura-preview.hidden {
   display: none;
 }
 
+/* ASSINATURA MAIOR E CENTRALIZADA */
 .assinatura-preview img {
   max-width: 100%;
   height: auto;
   border-radius: var(--radius-md);
   border: 1px solid rgba(226, 232, 240, 0.8);
-  max-height: 200px;
+  max-height: 300px; /* Aumentado de 200px para 300px */
   object-fit: contain;
+  display: block;
+  margin: 0 auto;
 }
 
 .assinatura-preview-container {
   position: relative;
-  display: inline-block;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   max-width: 100%;
+  width: 100%;
 }
 
 .assinatura-actions {
@@ -1240,20 +1250,26 @@ body {
   box-shadow: none;
 }
 
-/* Assinatura no corpo do email */
+/* Assinatura no corpo do email - MAIOR E CENTRALIZADA */
 .email-signature-img {
   margin-top: var(--space-xl);
   padding-top: var(--space-lg);
   border-top: 1px solid rgba(226, 232, 240, 0.8);
   text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
 }
 
 .email-signature-img img {
   max-width: 100%;
   height: auto;
   border-radius: var(--radius-md);
-  max-height: 150px;
+  max-height: 250px; /* Aumentado de 150px para 250px */
   object-fit: contain;
+  display: block;
+  margin: 0 auto;
 }
 
 /* Configurações da assinatura */
@@ -1263,6 +1279,7 @@ body {
   padding: var(--space-lg);
   margin-top: var(--space-lg);
   border: 1px solid rgba(226, 232, 240, 0.5);
+  text-align: center;
 }
 
 .assinatura-config h4 {
@@ -1276,6 +1293,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: var(--space-sm);
+  align-items: center;
 }
 
 .config-option {
@@ -1283,6 +1301,7 @@ body {
   align-items: center;
   gap: var(--space-sm);
   padding: var(--space-xs) 0;
+  justify-content: center;
 }
 
 .config-option input[type="checkbox"] {
@@ -1305,6 +1324,7 @@ body {
   border-top: 2px solid rgba(128, 24, 32, 0.3);
   padding-top: 1rem;
   position: relative;
+  text-align: center;
 }
 
 .assinatura-separator::before {
@@ -1960,14 +1980,15 @@ body {
   max-width: 100%;
   height: auto;
   display: block;
-  margin: var(--space-md) 0;
+  margin: var(--space-md) auto;
   border-radius: var(--radius-md);
 }
 
 .email-body img[src*="assinatura"],
 .email-body img[src*="signature"] {
-  max-width: 300px;
-  margin-top: var(--space-lg);
+  max-width: 400px; /* Aumentado de 300px para 400px */
+  margin: var(--space-lg) auto;
+  display: block;
 }
 
 /* CORREÇÃO: Ações sempre visíveis */
@@ -2126,6 +2147,7 @@ body {
   cursor: pointer;
   transition: var(--transition-normal);
   box-shadow: var(--shadow-sm);
+  flex-shrink: 0;
 }
 
 .download-btn:hover {
@@ -3906,4 +3928,43 @@ body.modal-open {
 .no-emails p {
   font-size: 1.1rem;
   margin: var(--space-sm) 0;
+}
+
+/* Responsividade para a assinatura */
+@media (max-width: 768px) {
+  .assinatura-preview img {
+    max-height: 250px; /* Ajustado para tablets */
+  }
+
+  .email-signature-img img {
+    max-height: 200px; /* Ajustado para tablets */
+  }
+
+  .email-body img[src*="assinatura"],
+  .email-body img[src*="signature"] {
+    max-width: 350px; /* Ajustado para tablets */
+  }
+}
+
+@media (max-width: 480px) {
+  .assinatura-preview img {
+    max-height: 200px; /* Ajustado para mobile */
+  }
+
+  .email-signature-img img {
+    max-height: 150px; /* Ajustado para mobile */
+  }
+
+  .email-body img[src*="assinatura"],
+  .email-body img[src*="signature"] {
+    max-width: 300px; /* Ajustado para mobile */
+  }
+
+  .assinatura-actions {
+    flex-direction: column;
+  }
+
+  .assinatura-btn {
+    width: 100%;
+  }
 }

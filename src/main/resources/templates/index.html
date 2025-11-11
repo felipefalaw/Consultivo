@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Sistema de Emails - FA Advogados</title>
     <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/andradino.css">
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 </head>
@@ -480,6 +481,56 @@
     </div>
 </div>
 
+<!-- Andradino AI Chat Widget -->
+<div id="andradinoWidget" class="andradino-widget">
+    <div class="andradino-header">
+        <div class="andradino-title">
+            <i class="fas fa-robot"></i>
+            <span>Andradino AI</span>
+        </div>
+        <div class="andradino-actions">
+            <button id="andradinoMinimize" class="andradino-btn-icon" title="Minimizar">
+                <i class="fas fa-minus"></i>
+            </button>
+            <button id="andradinoClose" class="andradino-btn-icon" title="Fechar">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+
+    <div class="andradino-messages" id="andradinoMessages">
+        <div class="andradino-message andradino-bot">
+            <div class="andradino-avatar">
+                <i class="fas fa-robot"></i>
+            </div>
+            <div class="andradino-bubble">
+                Olá! Sou o Andradino, seu assistente de IA. Como posso ajudá-lo hoje?
+            </div>
+        </div>
+    </div>
+
+    <div class="andradino-input-container">
+        <input
+                type="text"
+                id="andradinoInput"
+                class="andradino-input"
+                placeholder="Digite sua pergunta..."
+                autocomplete="off"
+        />
+        <button id="andradinoSend" class="andradino-send-btn">
+            <i class="fas fa-paper-plane"></i>
+        </button>
+    </div>
+</div>
+
+<!-- Andradino Toggle Button (when minimized) -->
+<button id="andradinoToggle" class="andradino-toggle-btn">
+    <i class="fas fa-robot"></i>
+    <span class="andradino-badge" id="andradinoBadge">1</span>
+</button>
+
 <script src="/js/script.js"></script>
+<!-- Andradino chat script -->
+<script src="/js/andradino.js"></script>
 </body>
 </html>
